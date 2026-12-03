@@ -1,1 +1,408 @@
 
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HELAL Admin Panel</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0d1117;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+.container{max-width:1000px;margin:auto;padding:18px}
+h1{color:#f5c542;text-align:center}
+.card{
+ background:#161b22;
+ border:1px solid #30363d;
+ border-radius:12px;
+ padding:16px;
+ margin:15px 0;
+}
+input,button,select{
+ width:100%;
+ padding:12px;
+ margin:7px 0;
+ border:0;
+ border-radius:7px;
+ font-size:15px;
+}
+input,select{background:#222b36;color:white}
+button{
+ background:#d6a928;
+ color:#111;
+ font-weight:bold;
+ cursor:pointer;
+}
+button.danger{background:#dc3545;color:white}
+button.green{background:#198754;color:white}
+.hidden{display:none}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:10px;
+}
+.stat{
+ background:#253344;
+ padding:15px;
+ border-radius:9px;
+ text-align:center;
+}
+.stat strong{
+ display:block;
+ color:#f5c542;
+ font-size:24px;
+ margin-top:8px;
+}
+.item{
+ background:#222b36;
+ padding:13px;
+ border-radius:8px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+small{color:#bbb}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🥬 HELAL ADMIN PANEL</h1>
+<p style="text-align:center;color:#aaa">
+TAJA SHAK SOBJI • CONTROL CENTER
+</p>
+
+<!-- LOGIN -->
+<div class="card" id="loginBox">
+<h2>🔐 Admin Login</h2>
+<input id="email" type="email" placeholder="Admin Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">LOGIN</button>
+<p id="loginMessage"></p>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+
+<div class="card">
+<h2>📊 Dashboard</h2>
+<div class="stats">
+<div class="stat">
+মোট অর্ডার
+<strong id="totalOrders">0</strong>
+</div>
+<div class="stat">
+নতুন অর্ডার
+<strong id="newOrders">0</strong>
+</div>
+<div class="stat">
+মোট পণ্য
+<strong id="totalProducts">0</strong>
+</div>
+<div class="stat">
+মোট বিক্রি
+<strong id="totalSales">৳0</strong>
+</div>
+</div>
+<button class="danger" onclick="logout()">LOGOUT</button>
+</div>
+
+<!-- ORDERS -->
+<div class="card">
+<h2>📦 Order Management</h2>
+<div id="ordersList">অর্ডার লোড হচ্ছে...</div>
+</div>
+
+<!-- ADD PRODUCT -->
+<div class="card">
+<h2>🥬 নতুন সবজি যোগ করুন</h2>
+<input id="productName" placeholder="সবজির নাম">
+<input id="productPrice" type="number" placeholder="দাম (৳)">
+<input id="productImage" placeholder="ছবির URL">
+<button onclick="addProduct()">ADD PRODUCT</button>
+</div>
+
+<!-- PRODUCT LIST -->
+<div class="card">
+<h2>🛒 Product Management</h2>
+<div id="productsList">পণ্য লোড হচ্ছে...</div>
+</div>
+
+</div>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ signOut,
+ onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+import {
+ getFirestore,
+ collection,
+ getDocs,
+ addDoc,
+ updateDoc,
+ deleteDoc,
+ doc,
+ onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* FIREBASE CONFIG
+Firebase Console থেকে নিজের তথ্য বসাবে */
+
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.appspot.com",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+
+let ordersUnsubscribe = null;
+let productsUnsubscribe = null;
+
+function message(text){
+ document.getElementById("loginMessage").textContent=text;
+}
+
+window.login = async function(){
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+  message("");
+ }catch(error){
+  message("Login ব্যর্থ: "+error.message);
+ }
+};
+
+window.logout = async function(){
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth, async user => {
+
+ if(user){
+  try{
+   const token = await user.getIdTokenResult(true);
+
+   if(token.claims.admin !== true){
+    await signOut(auth);
+    message("এই অ্যাকাউন্টের Admin অনুমতি নেই।");
+    return;
+   }
+
+   loginBox.classList.add("hidden");
+   dashboard.classList.remove("hidden");
+
+   loadOrders();
+   loadProducts();
+
+  }catch(error){
+   message("Authentication Error: "+error.message);
+  }
+ }else{
+  loginBox.classList.remove("hidden");
+  dashboard.classList.add("hidden");
+
+  if(ordersUnsubscribe) ordersUnsubscribe();
+  if(productsUnsubscribe) productsUnsubscribe();
+ }
+});
+
+/* ORDER MANAGEMENT */
+
+function loadOrders(){
+
+ ordersUnsubscribe = onSnapshot(
+  collection(db,"orders"),
+  snapshot => {
+
+   let html="";
+   let total=0;
+   let pending=0;
+   let sales=0;
+
+   snapshot.forEach(item=>{
+    const order=item.data();
+    total++;
+
+    if(order.status==="pending") pending++;
+
+    if(order.status==="accepted"){
+     sales += Number(order.total || 0);
+    }
+
+    html += `
+    <div class="item">
+    <h3>Order #${item.id}</h3>
+    <p>Customer: ${order.name || "N/A"}</p>
+    <p>Phone: ${order.phone || "N/A"}</p>
+    <p>Address: ${order.address || "N/A"}</p>
+    <p>Total: ৳${order.total || 0}</p>
+    <p>Status: ${order.status || "pending"}</p>
+
+    <button class="green"
+    onclick="changeOrder('${item.id}','accepted')">
+    ACCEPT ORDER</button>
+
+    <button class="danger"
+    onclick="changeOrder('${item.id}','cancelled')">
+    CANCEL ORDER</button>
+    </div>`;
+   });
+
+   document.getElementById("ordersList").innerHTML =
+   html || "এখনো কোনো অর্ডার নেই।";
+
+   document.getElementById("totalOrders").textContent=total;
+   document.getElementById("newOrders").textContent=pending;
+   document.getElementById("totalSales").textContent="৳"+sales;
+  },
+  error=>{
+   document.getElementById("ordersList").textContent=
+   "অর্ডার লোড করা যায়নি: "+error.message;
+  }
+ );
+}
+
+window.changeOrder = async function(id,status){
+ if(!confirm("অর্ডারের অবস্থা পরিবর্তন করবেন?")) return;
+
+ try{
+  await updateDoc(doc(db,"orders",id),{status});
+  alert("Order updated!");
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+};
+
+/* PRODUCT MANAGEMENT */
+
+function loadProducts(){
+
+ productsUnsubscribe = onSnapshot(
+  collection(db,"products"),
+  snapshot=>{
+
+   let html="";
+
+   document.getElementById("totalProducts").textContent=
+   snapshot.size;
+
+   snapshot.forEach(item=>{
+    const p=item.data();
+
+    html+=`
+    <div class="item">
+    <h3>${p.name || ""}</h3>
+    <p>দাম: ৳${p.price || 0}</p>
+    ${p.image ? `<img src="${p.image}" alt=""
+    style="width:100px;border-radius:8px">` : ""}
+
+    <button onclick="editProduct('${item.id}',
+    ${Number(p.price)||0})">EDIT PRICE</button>
+
+    <button class="danger"
+    onclick="removeProduct('${item.id}')">
+    DELETE PRODUCT</button>
+    </div>`;
+   });
+
+   document.getElementById("productsList").innerHTML=
+   html || "কোনো পণ্য নেই।";
+
+  },
+  error=>{
+   document.getElementById("productsList").textContent=
+   "পণ্য লোড করা যায়নি: "+error.message;
+  }
+ );
+}
+
+window.addProduct = async function(){
+
+ const name=document.getElementById("productName").value.trim();
+ const price=Number(document.getElementById("productPrice").value);
+ const image=document.getElementById("productImage").value.trim();
+
+ if(!name || !Number.isFinite(price) || price<0){
+  alert("সঠিক নাম ও দাম লিখুন");
+  return;
+ }
+
+ try{
+  await addDoc(collection(db,"products"),{
+   name,price,image,
+   createdAt:Date.now()
+  });
+
+  alert("নতুন পণ্য যোগ হয়েছে!");
+
+  document.getElementById("productName").value="";
+  document.getElementById("productPrice").value="";
+  document.getElementById("productImage").value="";
+
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+};
+
+window.editProduct = async function(id,oldPrice){
+
+ const price=prompt("নতুন দাম লিখুন:",oldPrice);
+
+ if(price===null) return;
+
+ if(price.trim()==="" || !Number.isFinite(Number(price)) || Number(price)<0){
+  alert("সঠিক দাম লিখুন");
+  return;
+ }
+
+ try{
+  await updateDoc(doc(db,"products",id),{
+   price:Number(price)
+  });
+  alert("দাম পরিবর্তন হয়েছে!");
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+};
+
+window.removeProduct = async function(id){
+
+ if(!confirm("পণ্যটি মুছে ফেলতে চান?")) return;
+
+ try{
+  await deleteDoc(doc(db,"products",id));
+  alert("পণ্য মুছে ফেলা হয়েছে!");
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+};
+
+</script>
+</body>
+</html>
