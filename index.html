@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তাজা শাক সবজি - সরাসরি মাঠ থেকে আপনার ঘরে</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri for clean Bengali typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                    },
+                    colors: {
+                        fresh: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased selection:bg-fresh-500 selection:text-white">
+
+    <!-- Navbar / নেভিগেশন বার -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16 sm:h-20">
+                <!-- Logo / লোগো -->
+                <a href="#" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 bg-fresh-600 rounded-xl flex items-center justify-center text-white shadow-md shadow-fresh-600/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-leaf text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-fresh-800 leading-none">তাজা শাক সবজি</h1>
+                        <p class="text-xs text-gray-500 mt-0.5">১০০% ফরমালিনমুক্ত ও সতেজ</p>
+                    </div>
+                </a>
+
+                <!-- Search Bar (Desktop) / সার্চ বার -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="desktopSearch" placeholder="আপনার পছন্দের সবজি খুঁজুন (যেমন: আলু, টমেটো, লাল শাক)..." 
+                            class="w-full pl-11 pr-4 py-2.5 bg-gray-100 border border-transparent focus:border-fresh-500 focus:bg-white rounded-full text-sm transition-all outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+
+                <!-- Cart & Contact / কার্ট বাটন -->
+                <div class="flex items-center gap-3">
+                    <a href="#vegetables" class="hidden sm:inline-block text-sm font-medium text-gray-600 hover:text-fresh-600 px-3 py-2 rounded-lg transition-colors">
+                        সবজির তালিকা
+                    </a>
+                    <button onclick="toggleCart()" class="relative flex items-center gap-2 bg-fresh-50 hover:bg-fresh-100 text-fresh-800 font-semibold px-4 py-2.5 rounded-full transition-all border border-fresh-200 cursor-pointer">
+                        <i class="fa-solid fa-basket-shopping text-fresh-600 text-lg"></i>
+                        <span class="hidden sm:inline">বাজারের ব্যাগ</span>
+                        <span id="cartCount" class="bg-fresh-600 text-white text-xs font-bold px-2 py-0.5 rounded-full">০</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar / মোবাইল সার্চ বার -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <input type="text" id="mobileSearch" placeholder="সবজি খুঁজুন (যেমন: আলু, পটল, পালং শাক)..." 
+                        class="w-full pl-10 pr-4 py-2 bg-gray-100 border border-transparent focus:border-fresh-500 focus:bg-white rounded-full text-sm transition-all outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section / ব্যানার অংশ -->
+    <section class="relative bg-gradient-to-br from-fresh-800 via-fresh-700 to-fresh-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="space-y-5 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm text-fresh-100 text-xs sm:text-sm font-medium px-3.5 py-1.5 rounded-full border border-white/20">
+                        <i class="fa-solid fa-seedling text-fresh-300"></i> সরাসরি কৃষকের ক্ষেত থেকে সংগৃহীত
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-bold leading-tight">
+                        প্রতিদিনের টাটকা শাক-সবজি এখন আপনার হাতের মুঠোয়
+                    </h2>
+                    <p class="text-fresh-100 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                        কোনো ঝামেলা ছাড়াই ঘরে বসে অর্ডার করুন ১০০% বিষমুক্ত, সতেজ দেশি ও বিদেশি শাক-সবজি। দ্রুত হোম ডেলিভারি সুবিধা।
+                    </p>
+                    <div class="pt-2 flex flex-wrap justify-center lg:justify-start gap-3">
+                        <a href="#vegetables" class="bg-white text-fresh-800 hover:bg-fresh-50 font-bold px-6 py-3.5 rounded-full shadow-lg transition-all flex items-center gap-2">
+                            <span>সবজি দেখুন</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="https://wa.me/8801700000000?text=আসসালামু%20আলাইকুম,%20আমি%20তাজা%20শাক%20সবজি%20থেকে%20অর্ডার%20করতে%20চাই।" target="_blank" 
+                           class="bg-fresh-600/80 hover:bg-fresh-600 text-white border border-white/30 font-semibold px-6 py-3.5 rounded-full transition-all flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-xl"></i>
+                            <span>সরাসরি হোয়াটসঅ্যাপ</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Decorative Visual Card -->
+                <div class="hidden lg:flex justify-end">
+                    <div class="bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-white/20 shadow-2xl max-w-md w-full">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm flex flex-col items-center text-center">
+                                <span class="text-4xl mb-2">🥬</span>
+                                <h3 class="font-bold text-fresh-800">তাজা শাক</h3>
+                                <p class="text-xs text-gray-500">লাল শাক, পালং, পুঁইশাক</p>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm flex flex-col items-center text-center">
+                                <span class="text-4xl mb-2">🍅</span>
+                                <h3 class="font-bold text-fresh-800">দৈনন্দিন সবজি</h3>
+                                <p class="text-xs text-gray-500">আলু, টমেটো, বেগুন, পটল</p>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm flex flex-col items-center text-center">
+                                <span class="text-4xl mb-2">🥕</span>
+                                <h3 class="font-bold text-fresh-800">সালাদ আইটেম</h3>
+                                <p class="text-xs text-gray-500">গাজর, শসা, লেবু, ক্যাপসিকাম</p>
+                            </div>
+                            <div class="bg-white/95 text-gray-800 p-4 rounded-2xl shadow-sm flex flex-col items-center text-center">
+                                <span class="text-4xl mb-2">🧄</span>
+                                <h3 class="font-bold text-fresh-800">মসলা ও অন্যান্য</h3>
+                                <p class="text-xs text-gray-500">পেঁয়াজ, রসুন, আদা, কাঁচামরিচ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Strip / বৈশিষ্ট্যসমূহ -->
+    <section class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center sm:text-left">
+                <div class="flex items-center justify-center sm:justify-start gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-fresh-100 text-fresh-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-leaf text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm sm:text-base">১০০% সতেজ ও টাটকা</h4>
+                        <p class="text-xs text-gray-500">প্রতিদিন সকালে সংগৃহীত তাজা সবজি</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-fresh-100 text-fresh-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-truck-fast text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm sm:text-base">দ্রুত হোম ডেলিভারি</h4>
+                        <p class="text-xs text-gray-500">অর্ডার করার ২ ঘণ্টার মধ্যে ডেলিভারি</p>
+                    </div>
+                </div>
+                <div class="flex items-center justify-center sm:justify-start gap-3 p-2">
+                    <div class="w-11 h-11 rounded-full bg-fresh-100 text-fresh-600 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-hand-holding-dollar text-lg"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-gray-800 text-sm sm:text-base">ন্যায্য বাজার মূল্য</h4>
+                        <p class="text-xs text-gray-500">সঠিক ওজন ও সাশ্রয়ী দামের নিশ্চয়তা</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Vegetables Catalog / সবজির তালিকা সেকশন -->
+    <main id="vegetables" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        
+        <!-- Section Header & Category Filter -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">আজকের তাজা সবজি সমূহ</h2>
+                <p class="text-gray-500 text-sm mt-1">আপনার প্রয়োজনীয় সবজিটি নির্বাচন করে ব্যাগে যুক্ত করুন</p>
+            </div>
+
+            <!-- Category Tabs / ক্যাটাগরি বাটন -->
+            <div class="flex flex-wrap gap-2" id="categoryButtons">
+                <button onclick="filterCategory('all')" class="cat-btn active px-4 py-2 rounded-full text-sm font-semibold bg-fresh-600 text-white shadow-sm transition-all cursor-pointer" data-cat="all">
+                    সবগুলো
+                </button>
+                <button onclick="filterCategory('leafy')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 hover:bg-fresh-50 border border-gray-200 transition-all cursor-pointer" data-cat="leafy">
+                    শাক জাতীয়
+                </button>
+                <button onclick="filterCategory('daily')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 hover:bg-fresh-50 border border-gray-200 transition-all cursor-pointer" data-cat="daily">
+                    দৈনন্দিন সবজি
+                </button>
+                <button onclick="filterCategory('salad')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 hover:bg-fresh-50 border border-gray-200 transition-all cursor-pointer" data-cat="salad">
+                    সালাদ ও ফলমূল
+                </button>
+                <button onclick="filterCategory('spice')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-white text-gray-700 hover:bg-fresh-50 border border-gray-200 transition-all cursor-pointer" data-cat="spice">
+                    মসলা জাতীয়
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Grid / সবজির কার্ড গ্রিড -->
+        <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+            <!-- JavaScript দিয়ে সবজির কার্ড এখানে যুক্ত হবে -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-gray-100">
+            <div class="text-5xl mb-3">🔍</div>
+            <h3 class="text-xl font-bold text-gray-800">দুঃখিত, কোনো সবজি পাওয়া যায়নি!</h3>
+            <p class="text-gray-500 text-sm mt-1">অন্য কোনো নাম লিখে আবার চেষ্টা করুন অথবা সবগুলো সবজি দেখুন।</p>
+            <button onclick="resetFilters()" class="mt-4 bg-fresh-600 text-white px-5 py-2 rounded-full text-sm font-semibold hover:bg-fresh-700 transition-colors cursor-pointer">
+                সব সবজি দেখুন
+            </button>
+        </div>
+    </main>
+
+    <!-- Free Hosting Guide Banner (ব্যবহারকারীর জন্য সহায়ক তথ্য) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+        <div class="bg-fresh-50 border border-fresh-200 rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="space-y-2 text-center md:text-left">
+                <span class="inline-block bg-fresh-200 text-fresh-900 text-xs font-bold px-3 py-1 rounded-full">১০০% ফ্রি ওয়েবসাইট গাইড</span>
+                <h3 class="text-xl font-bold text-fresh-900">কীভাবে এটি বিনামূল্যে ইন্টারনেটে প্রকাশ করবেন?</h3>
+                <p class="text-sm text-fresh-800 max-w-2xl">
+                    এই সম্পূর্ণ ওয়েবসাইটটি একটি মাত্র HTML ফাইলে তৈরি। আপনি এই ফাইলটি সেভ করে <strong>Netlify Drop (app.netlify.com/drop)</strong> বা <strong>GitHub Pages</strong>-এ আপলোড করলেই কোনো টাকা ছাড়াই একটি ফ্রি লাইভ লিংক পেয়ে যাবেন!
+                </p>
+            </div>
+            <div class="shrink-0">
+                <a href="#footer" class="inline-flex items-center gap-2 bg-fresh-700 hover:bg-fresh-800 text-white font-semibold px-5 py-3 rounded-xl text-sm transition-colors">
+                    <i class="fa-solid fa-circle-info"></i> যোগাযোগ ও অর্ডার নিয়ম
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / ফুটার -->
+    <footer id="footer" class="bg-gray-900 text-gray-300 pt-12 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <div class="w-9 h-9 bg-fresh-600 rounded-lg flex items-center justify-center text-white">
+                            <i class="fa-solid fa-leaf"></i>
+                        </div>
+                        <span class="text-xl font-bold text-white">তাজা শাক সবজি</span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        আমরা সরাসরি কৃষকের মাঠ থেকে সংগ্রহ করা তাজা, বিষমুক্ত ও পুষ্টিকর শাক-সবজি আপনার দোরগোড়ায় পৌঁছে দিতে প্রতিশ্রুতিবদ্ধ।
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">দ্রুত লিংক</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><a href="#" class="hover:text-fresh-400 transition-colors">হোম পেজ</a></li>
+                        <li><a href="#vegetables" class="hover:text-fresh-400 transition-colors">সবজির তালিকা</a></li>
+                        <li><button onclick="toggleCart()" class="hover:text-fresh-400 transition-colors cursor-pointer">আপনার বাজারের ব্যাগ</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-3">যোগাযোগ করুন</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-fresh-500"></i> ০১৭০০-০০০০০০</li>
+                        <li class="flex items-center gap-2"><i class="fa-brands fa-whatsapp text-fresh-500"></i> ০১৭০০-০০০০০০ (হোয়াটসঅ্যাপ)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-fresh-500"></i> ঢাকা, বাংলাদেশ</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-gray-500">
+                &copy; ২০২৫ তাজা শাক সবজি। সর্বস্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- Shopping Cart Slide-over Modal / বাজারের ব্যাগ ড্রয়ার -->
+    <div id="cartModal" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="fixed inset-0 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
+            <!-- Cart Header -->
+            <div class="px-6 py-4 bg-fresh-700 text-white flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-basket-shopping text-xl"></i>
+                    <h3 class="text-lg font-bold">আপনার বাজারের ব্যাগ</h3>
+                </div>
+                <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- JavaScript দিয়ে কার্টের আইটেম এখানে যুক্ত হবে -->
+            </div>
+
+            <!-- Cart Footer & Checkout Form -->
+            <div id="cartFooter" class="border-t border-gray-200 p-6 bg-gray-50 space-y-4">
+                <div class="space-y-1.5 text-sm">
+                    <div class="flex justify-between text-gray-600">
+                        <span>সবজির মোট মূল্য:</span>
+                        <span id="subtotalAmount" class="font-semibold">০ ৳</span>
+                    </div>
+                    <div class="flex justify-between text-gray-600">
+                        <span>ডেলিভারি চার্জ:</span>
+                        <span class="font-semibold text-fresh-600">ফ্রি / আলোচনা সাপেক্ষে</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-gray-900 pt-2 border-t border-gray-200">
+                        <span>সর্বমোট:</span>
+                        <span id="totalAmount" class="text-fresh-700">০ ৳</span>
+                    </div>
+                </div>
+
+                <!-- Customer Info for Order -->
+                <div class="space-y-2.5 pt-2">
+                    <input type="text" id="customerName" placeholder="আপনার নাম লিখুন *" class="w-full px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-sm focus:border-fresh-500 outline-none">
+                    <input type="tel" id="customerPhone" placeholder="মোবাইল নম্বর *" class="w-full px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-sm focus:border-fresh-500 outline-none">
+                    <textarea id="customerAddress" rows="2" placeholder="ডেলিভারির ঠিকানা লিখুন *" class="w-full px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-sm focus:border-fresh-500 outline-none"></textarea>
+                </div>
+
+                <!-- Order Buttons -->
+                <div class="grid grid-cols-1 gap-2.5">
+                    <button onclick="orderViaWhatsApp()" class="w-full bg-fresh-600 hover:bg-fresh-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-xl"></i>
+                        <span>হোয়াটসঅ্যাপে অর্ডার পাঠান</span>
+                    </button>
+                    <button onclick="confirmDirectOrder()" class="w-full bg-gray-800 hover:bg-gray-900 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-all cursor-pointer">
+                        ওয়েবসাইটে অর্ডার কনফার্ম করুন
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Notification Toast / মেসেজ বক্স -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden">
+        <div class="bg-gray-900 text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium">
+            <i id="toastIcon" class="fa-solid fa-circle-check text-fresh-400"></i>
+            <span id="toastMessage">ব্যাগে যুক্ত হয়েছে!</span>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="orderSuccessModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4">
+        <div onclick="closeSuccessModal()" class="fixed inset-0 bg-black/50 backdrop-blur-xs"></div>
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center relative z-10 shadow-2xl space-y-4">
+            <div class="w-16 h-16 bg-fresh-100 text-fresh-600 rounded-full flex items-center justify-center mx-auto text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900">ধন্যবাদ! আপনার অর্ডার গৃহীত হয়েছে</h3>
+            <p id="orderSummaryText" class="text-sm text-gray-600 leading-relaxed"></p>
+            <button onclick="closeSuccessModal()" class="w-full bg-fresh-600 hover:bg-fresh-700 text-white font-bold py-2.5 rounded-xl transition-colors cursor-pointer">
+                ঠিক আছে
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // সবজির সম্পূর্ণ ডাটাবেস (আপনি চাইলে এখান থেকে নাম ও দাম সহজেই পরিবর্তন করতে পারবেন)
+        const vegetablesData = [
+            { id: 1, name: "দেশি লাল শাক", category: "leafy", price: 30, unit: "আঁটি", emoji: "🥬", tag: "একদম তাজা" },
+            { id: 2, name: "সতেজ পালং শাক", category: "leafy", price: 40, unit: "আঁটি", emoji: "🌿", tag: "অর্গানিক" },
+            { id: 3, name: "পুঁই শাক (ডাঁটাসহ)", category: "leafy", price: 35, unit: "কেজি", emoji: "🌱", tag: "জনপ্রিয়" },
+            { id: 4, name: "কলমি শাক", category: "leafy", price: 25, unit: "আঁটি", emoji: "🥬", tag: "টাটকা" },
+            { id: 5, name: "ডায়মন্ড আলু", category: "daily", price: 45, unit: "কেজি", emoji: "🥔", tag: "সেরা মান" },
+            { id: 6, name: "পাকা দেশি টমেটো", category: "daily", price: 60, unit: "কেজি", emoji: "🍅", tag: "ফরমালিনমুক্ত" },
+            { id: 7, name: "লম্বা কালো বেগুন", category: "daily", price: 55, unit: "কেজি", emoji: "🍆", tag: "টাটকা" },
+            { id: 8, name: "তাজা পটল", category: "daily", price: 50, unit: "কেজি", emoji: "🥒", tag: "ক্ষেতের" },
+            { id: 9, name: "কচি ঢেঁড়স", category: "daily", price: 45, unit: "কেজি", emoji: "🫛", tag: "নরম ও তাজা" },
+            { id: 10, name: "মিষ্টি কুমড়া", category: "daily", price: 40, unit: "কেজি", emoji: "🎃", tag: "মিষ্টি" },
+            { id: 11, name: "ফুলকপি (বড় সাইজ)", category: "daily", price: 50, unit: "পিস", emoji: "🥦", tag: "মৌসুমি" },
+            { id: 12, name: "বাঁধাকপি", category: "daily", price: 40, unit: "পিস", emoji: "🥬", tag: "তাজা" },
+            { id: 13, name: "দেশি গাজর", category: "salad", price: 65, unit: "কেজি", emoji: "🥕", tag: "সালাদ স্পেশাল" },
+            { id: 14, name: "কচি শসা", category: "salad", price: 50, unit: "কেজি", emoji: "🥒", tag: "সতেজ" },
+            { id: 15, name: "কাগজি লেবু", category: "salad", price: 40, unit: "হালি (৪টি)", emoji: "🍋", tag: "রসালো" },
+            { id: 16, name: "সবুজ ক্যাপসিকাম", category: "salad", price: 180, unit: "কেজি", emoji: "🫑", tag: "প্রিমিয়াম" },
+            { id: 17, name: "দেশি পেঁয়াজ", category: "spice", price: 85, unit: "কেজি", emoji: "🧅", tag: "বাছাইকৃত" },
+            { id: 18, name: "দেশি রসুন", category: "spice", price: 160, unit: "কেজি", emoji: "🧄", tag: "শুকনো" },
+            { id: 19, name: "তাজা কাঁচামরিচ", category: "spice", price: 120, unit: "কেজি", emoji: "🌶️", tag: "ঝাল ও তাজা" },
+            { id: 20, name: "ধনে পাতা", category: "spice", price: 20, unit: "১০০ গ্রাম", emoji: "🌿", tag: "সুগন্ধি" }
+        ];
+
+        // আপনার হোয়াটসঅ্যাপ নম্বর (এখানে আপনার আসল নম্বর বসাবেন, যেমন: 8801712345678)
+        const SELLER_WHATSAPP_NUMBER = "8801700000000";
+
+        let cart = [];
+        let currentCategory = 'all';
+        let searchQuery = '';
+
+        // ইংরেজি সংখ্যাকে বাংলা সংখ্যায় রূপান্তর করার ফাংশন
+        function toBengaliNumber(num) {
+            const bengaliDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+            return num.toString().replace(/\d/g, digit => bengaliDigits[digit]);
+        }
+
+        // পেজ লোড হলে সবজিগুলো দেখানো
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCartUI();
+
+            // সার্চ ইনপুট ইভেন্ট লিসেনার
+            document.getElementById('desktopSearch').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                document.getElementById('mobileSearch').value = e.target.value;
+                renderProducts();
+            });
+
+            document.getElementById('mobileSearch').addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                document.getElementById('desktopSearch').value = e.target.value;
+                renderProducts();
+            });
+        });
+
+        // ক্যাটাগরি ফিল্টার ফাংশন
+        function filterCategory(category) {
+            currentCategory = category;
+            
+            // বাটনের স্টাইল আপডেট
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.remove('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                    btn.classList.add('bg-fresh-600', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-200');
+                    btn.classList.remove('bg-fresh-600', 'text-white', 'shadow-sm');
+                }
+            });
+
+            renderProducts();
+        }
+
+        // সব ফিল্টার রিসেট করা
+        function resetFilters() {
+            searchQuery = '';
+            document.getElementById('desktopSearch').value = '';
+            document.getElementById('mobileSearch').value = '';
+            filterCategory('all');
+        }
+
+        // সবজির কার্ড রেন্ডার করা
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = vegetablesData.filter(item => {
+                const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+                const matchesSearch = item.name.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(veg => {
+                const inCart = cart.find(c => c.id === veg.id);
+                return `
+                <div class="bg-white rounded-2xl border border-gray-100 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <!-- Image / Emoji Box -->
+                        <div class="relative bg-gradient-to-b from-fresh-50/80 to-white h-36 sm:h-44 flex items-center justify-center p-4">
+                            <span class="absolute top-3 left-3 bg-fresh-100 text-fresh-800 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                                ${veg.tag}
+                            </span>
+                            <span class="text-6xl sm:text-7xl group-hover:scale-110 transition-transform duration-300 select-none">
+                                ${veg.emoji}
+                            </span>
+                        </div>
+                        
+                        <!-- Details -->
+                        <div class="p-4 pt-2">
+                            <h3 class="font-bold text-gray-900 text-base sm:text-lg line-clamp-1">${veg.name}</h3>
+                            <div class="flex items-baseline gap-1.5 mt-1">
+                                <span class="text-lg sm:text-xl font-bold text-fresh-700">${toBengaliNumber(veg.price)} ৳</span>
+                                <span class="text-xs text-gray-500">/ ${veg.unit}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Add to Cart Action -->
+                    <div class="p-4 pt-0">
+                        ${inCart ? `
+                            <div class="flex items-center justify-between bg-fresh-50 border border-fresh-200 rounded-xl p-1">
+                                <button onclick="updateQuantity(${veg.id}, -1)" class="w-8 h-8 rounded-lg bg-white text-fresh-700 font-bold shadow-xs hover:bg-fresh-600 hover:text-white transition-colors cursor-pointer">-</button>
+                                <span class="font-bold text-fresh-900 text-sm">${toBengaliNumber(inCart.qty)} ${veg.unit}</span>
+                                <button onclick="updateQuantity(${veg.id}, 1)" class="w-8 h-8 rounded-lg bg-white text-fresh-700 font-bold shadow-xs hover:bg-fresh-600 hover:text-white transition-colors cursor-pointer">+</button>
+                            </div>
+                        ` : `
+                            <button onclick="addToCart(${veg.id})" class="w-full bg-fresh-600 hover:bg-fresh-700 active:scale-[0.98] text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>ব্যাগে যোগ করুন</span>
+                            </button>
+                        `}
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // কার্টে সবজি যোগ করা
+        function addToCart(id) {
+            const product = vegetablesData.find(v => v.id === id);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            renderProducts();
+            updateCartUI();
+            showToast(`"${product.name}" বাজারের ব্যাগে যোগ হয়েছে`);
+        }
+
+        // পরিমাণ বাড়ানো বা কমানো
+        function updateQuantity(id, change) {
+            const index = cart.findIndex(item => item.id === id);
+            if (index === -1) return;
+
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            renderProducts();
+            updateCartUI();
+        }
+
+        // কার্ট UI আপডেট করা
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cartCount').textContent = toBengaliNumber(totalItems);
+            document.getElementById('subtotalAmount').textContent = `${toBengaliNumber(totalPrice)} ৳`;
+            document.getElementById('totalAmount').textContent = `${toBengaliNumber(totalPrice)} ৳`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const footer = document.getElementById('cartFooter');
+
+            if (cart.length === 0) {
+                footer.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center text-4xl mb-4">🧺</div>
+                        <h4 class="font-bold text-gray-800 text-lg">আপনার বাজারের ব্যাগ খালি!</h4>
+                        <p class="text-sm text-gray-500 mt-1 max-w-xs">তালিকা থেকে আপনার পছন্দের তাজা শাক-সবজি ব্যাগে যোগ করুন।</p>
+                        <button onclick="toggleCart()" class="mt-5 bg-fresh-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-fresh-700 transition-colors cursor-pointer">
+                            সবজি কিনুন
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center justify-between gap-3 bg-gray-50 p-3.5 rounded-2xl border border-gray-100">
+                    <div class="flex items-center gap-3">
+                        <span class="text-3xl bg-white w-12 h-12 rounded-xl flex items-center justify-center shadow-2xs">${item.emoji}</span>
+                        <div>
+                            <h4 class="font-bold text-gray-900 text-sm">${item.name}</h4>
+                            <p class="text-xs text-gray-500">${toBengaliNumber(item.price)} ৳ / ${item.unit}</p>
+                            <p class="text-xs font-bold text-fresh-700 mt-0.5">মোট: ${toBengaliNumber(item.price * item.qty)} ৳</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white border border-gray-200 rounded-lg p-1">
+                        <button onclick="updateQuantity(${item.id}, -1)" class="w-7 h-7 rounded bg-gray-100 hover:bg-red-100 hover:text-red-600 font-bold text-sm transition-colors cursor-pointer">-</button>
+                        <span class="text-xs font-bold px-1.5">${toBengaliNumber(item.qty)}</span>
+                        <button onclick="updateQuantity(${item.id}, 1)" class="w-7 h-7 rounded bg-gray-100 hover:bg-fresh-100 hover:text-fresh-700 font-bold text-sm transition-colors cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // কার্ট মডাল খোলা ও বন্ধ করা
+        function toggleCart() {
+            const modal = document.getElementById('cartModal');
+            modal.classList.toggle('hidden');
+        }
+
+        // টোস্ট নোটিফিকেশন দেখানো
+        let toastTimeout;
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toastBox');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = isError 
+                ? 'fa-solid fa-circle-exclamation text-red-400' 
+                : 'fa-solid fa-circle-check text-fresh-400';
+
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // কাস্টমারের তথ্য যাচাই
+        function validateCustomer() {
+            const name = document.getElementById('customerName').value.trim();
+            const phone = document.getElementById('customerPhone').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+
+            if (!name || !phone || !address) {
+                showToast('অনুগ্রহ করে নাম, মোবাইল নম্বর এবং ঠিকানা লিখুন!', true);
+                return null;
+            }
+            return { name, phone, address };
+        }
+
+        // হোয়াটসঅ্যাপে অর্ডার পাঠানো (কোনো সার্ভার খরচ ছাড়াই অর্ডার নেওয়ার সেরা উপায়)
+        function orderViaWhatsApp() {
+            if (cart.length === 0) return;
+            const customer = validateCustomer();
+            if (!customer) return;
+
+            let totalPrice = 0;
+            let orderLines = cart.map((item, idx) => {
+                const sub = item.price * item.qty;
+                totalPrice += sub;
+                return `${toBengaliNumber(idx + 1)}. ${item.name} - ${toBengaliNumber(item.qty)} ${item.unit} (${toBengaliNumber(sub)} ৳)`;
+            }).join('\n');
+
+            const message = `*নতুন অর্ডার - তাজা শাক সবজি*\n\n` +
+                            `*ক্রেতার নাম:* ${customer.name}\n` +
+                            `*মোবাইল:* ${customer.phone}\n` +
+                            `*ঠিকানা:* ${customer.address}\n\n` +
+                            `*অর্ডার তালিকা:*\n${orderLines}\n\n` +
+                            `*সর্বমোট বিল:* ${toBengaliNumber(totalPrice)} ৳`;
+
+            const whatsappUrl = `https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // ওয়েবসাইটে সরাসরি অর্ডার কনফার্মেশন
+        function confirmDirectOrder() {
+            if (cart.length === 0) return;
+            const customer = validateCustomer();
+            if (!customer) return;
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            document.getElementById('orderSummaryText').innerHTML = 
+                `প্রিয় <strong>${customer.name}</strong>, আপনার <strong>${toBengaliNumber(totalPrice)} ৳</strong> টাকার তাজা সবজির অর্ডারটি সফলভাবে জমা হয়েছে। শীঘ্রই আমাদের প্রতিনিধি <strong>${customer.phone}</strong> নম্বরে যোগাযোগ করবেন।`;
+
+            cart = [];
+            renderProducts();
+            updateCartUI();
+            toggleCart();
+            document.getElementById('orderSuccessModal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('orderSuccessModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
