@@ -301,12 +301,3 @@ z.style.left = "0";
 </script>
 </body>
 </html>
-
-}
-  document.getElementById("search").addEventListener("input",render);
-  document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();});
-  document.getElementById("year").textContent=new Date().getFullYear();
-  render();updateCart();
-</script>
-</body>
-</html>
