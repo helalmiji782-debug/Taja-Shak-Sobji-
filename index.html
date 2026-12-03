@@ -172,7 +172,137 @@
     const lines=cart.map((x,i)=>{const p=products.find(y=>y.id===x.id);return `${bn(i+1)}. ${p.name} — ${bn(x.qty)} ${p.unit} (দাম: বাজারদর অনুযায়ী)`}).join("\n");
     const msg=`নতুন অর্ডার — তাজা শাক সবজি\n\nক্রেতার নাম: ${name}\nমোবাইল: ${phone}\nঠিকানা: ${address}\n\nপণ্যের তালিকা:\n${lines}\n\nঅনুগ্রহ করে বর্তমান বাজারদর ও মোট বিল নিশ্চিত করুন।`;
     window.open(`https://wa.me/${SELLER_WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`,"_blank");
-  }
+ 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লগইন ও রেজিস্ট্রেশন</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: 100vh;
+background: #f0f2f5;
+}
+.container {
+position: relative;
+width: 400px;
+background: #fff;
+padding: 40px;
+border-radius: 10px;
+box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+overflow: hidden;
+}
+.button-box {
+width: 220px;
+margin: 0 auto 30px;
+position: relative;
+box-shadow: 0 0 20px 9px rgba(0,0,0,0.1);
+border-radius: 30px;
+background: #fff;
+}
+.toggle-btn {
+padding: 10px 30px;
+cursor: pointer;
+background: transparent;
+border: 0;
+outline: none;
+position: relative;
+font-weight: bold;
+color: #333;
+}
+#btn {
+top: 0;
+left: 0;
+position: absolute;
+width: 110px;
+height: 100%;
+background: #27ae60;
+border-radius: 30px;
+transition: .5s;
+}
+.input-group {
+top: 100px;
+position: absolute;
+width: 320px;
+transition: .5s;
+}
+.input-field {
+width: 100%;
+padding: 10px 0;
+margin: 5px 0;
+border-left: 0;
+border-top: 0;
+border-right: 0;
+border-bottom: 1px solid #999;
+outline: none;
+background: transparent;
+}
+.submit-btn {
+width: 85%;
+padding: 10px 30px;
+cursor: pointer;
+display: block;
+margin: auto;
+background: #27ae60;
+border: 0;
+outline: none;
+border-radius: 30px;
+color: #fff;
+font-weight: bold;
+margin-top: 30px;
+}
+#login { left: 40px; }
+#register { left: 450px; }
+</style>
+</head>
+<body>
+<div class="container">
+<div class="button-box">
+<div id="btn"></div>
+<button type="button" class="toggle-btn" onclick="login()">লগইন</button>
+<button type="button" class="toggle-btn" onclick="register()">নিবন্ধন</button>
+</div>
+<form id="login" class="input-group">
+<input type="text" class="input-field" placeholder="ইউজারনেম" required>
+<input type="password" class="input-field" placeholder="পাসওয়ার্ড" required>
+<button type="submit" class="submit-btn">লগইন করুন</button>
+</form>
+<form id="register" class="input-group">
+<input type="text" class="input-field" placeholder="ইউজারনেম" required>
+<input type="email" class="input-field" placeholder="ইমেইল" required>
+<input type="password" class="input-field" placeholder="পাসওয়ার্ড" required>
+<button type="submit" class="submit-btn">রেজিস্ট্রেশন করুন</button>
+</form>
+</div>
+<script>
+var x = document.getElementById("login");
+var y = document.getElementById("register");
+var z = document.getElementById("btn");
+function register(){
+x.style.left = "-400px";
+y.style.left = "40px";
+z.style.left = "110px";
+}
+function login(){
+x.style.left = "40px";
+y.style.left = "450px";
+z.style.left = "0";
+}
+</script>
+</body>
+</html>
+
+}
   document.getElementById("search").addEventListener("input",render);
   document.getElementById("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;activeCategory=b.dataset.cat;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("active",x===b));render();});
   document.getElementById("year").textContent=new Date().getFullYear();
